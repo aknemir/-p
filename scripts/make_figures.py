@@ -7,6 +7,7 @@ Girdi:  results/runs.csv, results/cost_histories.npz, (varsa) results/ratio_swee
         results/summary.md
 """
 import os
+import warnings
 
 import matplotlib
 
@@ -20,6 +21,7 @@ COLORS = {"RRT": "#999999", "RRT*": "#4575b4", "Informed RRT*": "#91bfdb", "Neur
 
 
 def main():
+    warnings.filterwarnings("ignore", "Mean of empty slice")
     df = pd.read_csv("results/runs.csv")
     planners = [p for p in ORDER if p in set(df.planner)]
 

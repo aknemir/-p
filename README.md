@@ -8,7 +8,34 @@ Bir U-Net, (harita, başlangıç, hedef) girdisinden en kısa yolun geçeceği b
 
 ![Ağaç büyümesi: RRT* vs Neural RRT*](figures/tree_growth_0.gif)
 
-<!-- SONUÇLAR -->
+## Sonuçlar
+
+100 test haritası (eğitimde görülmemiş) × 3 tekrar, en fazla 3000 iterasyon.
+Neural RRT\*: örneklerin %50'si ısı haritasından. Tam tablo: [`results/summary.md`](results/summary.md).
+
+| Planlayıcı | Başarı | İlk yol: örnek (medyan) | İlk yol: süre ms (medyan) | İlk yol / A\* | Son yol / A\* |
+|---|---|---|---|---|---|
+| RRT | 100% | 188 | 5.1 | 1.337 | — |
+| RRT\* | 99% | 198 | 8.8 | 1.143 | 0.960 |
+| Informed RRT\* | 100% | 172 | 7.3 | 1.125 | 0.939 |
+| **Neural RRT\*** | **100%** | **112** | 9.7 | **0.988** | **0.930** |
+
+- Neural RRT\* ilk yolu RRT\*'a göre **%44 daha az örnekle** buluyor ve bu ilk yol
+  çok daha kaliteli (A\*'ın 1,14 katı yerine 0,99 katı).
+- 100 iterasyonda Neural RRT\* çalıştırmaların %47'sinde yol bulmuşken RRT\* %22'sinde.
+- **Dürüst not:** ilk yol *süresinde* (ms) kazanç yok. CNN çıkarımı CPU'da ~3,7 ms
+  sürüyor ve 64×64 haritada RRT\* zaten ~9 ms'de yol buluyor. Örnek sayısındaki kazanç,
+  çarpışma kontrolünün pahalı olduğu büyük haritalarda / gerçek robotlarda süreye dönüşür.
+- Rehberli örnek oranı: 0 (=RRT\*) → 0,25 bile büyük fark yaratıyor; 0,5–0,9 arası
+  benzer. Oran 1,0'da da başarı %100 çünkü hedef yanlılığı (goal bias) hâlâ var, ama
+  ısı haritası yanılırsa tamlık garantisi kaybolur; bu yüzden 0,5 seçildi.
+- Eğitim: U-Net (0,48 M parametre, CPU'da 20 epoch ≈ 40 dk). Doğrulama setinde A\* yol
+  piksellerinin %97'si tahmin edilen bölgenin içinde, Dice 0,83.
+
+| İterasyona göre yol uzunluğu ve yol bulma oranı | Test haritalarında ısı haritası |
+|---|---|
+| ![](figures/cost_vs_iter.png) | ![](figures/heatmaps_test.png) |
+| ![](figures/ratio_sweep.png) | ![](figures/first_solution.png) |
 
 ## Kurulum
 

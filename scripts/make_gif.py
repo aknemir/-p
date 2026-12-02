@@ -18,7 +18,7 @@ from nrrt.viz import tree_growth_gif
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--map", type=int, nargs="*", default=[0, 3, 11])
+    ap.add_argument("--map", type=int, nargs="*", default=[0, 11])
     ap.add_argument("--iters", type=int, default=1200)
     ap.add_argument("--every", type=int, default=20, help="kaç iterasyonda bir kare")
     ap.add_argument("--ratio", type=float, default=0.5)
