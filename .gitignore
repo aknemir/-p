@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# Veri seti büyük; `python -m scripts.make_dataset` ile yeniden üretilir
+data/*.npz
+
+# Eğitim sırasında oluşan ara checkpoint'ler (en iyi model models/unet_best.pt repoda kalır)
+models/*_last.pt
